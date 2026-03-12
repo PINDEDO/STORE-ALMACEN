@@ -1,8 +1,6 @@
 // src/pages/LoginPage.js
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { loginWithEmail, loginWithGoogle } from "../services/authService";
-import { useAuth } from "../context/AuthContext";
 
 const COLORS = {
   primary: "#6B0F2B",
@@ -17,8 +15,6 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [lang, setLang] = useState("es");
-  const navigate = useNavigate();
-  const { isAdmin } = useAuth();
 
   const handleLogin = async () => {
     if (!email || !password) return setError("Completa todos los campos");
